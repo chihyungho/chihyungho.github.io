@@ -1605,13 +1605,13 @@ footer {
 }
 .island-btn:hover { background: #d97a1c !important; border-color: #d97a1c !important; }
 
-/* ===== 新竹尚勇按鈕與進站彈窗（深藍配金） ===== */
+/* ===== 新竹尚勇按鈕（深藍底、無金邊）與進站彈窗 ===== */
 .brave-btn {
-  background: #101f4d !important;
-  border: 1px solid #f3c667 !important;
+  background: #1c3480 !important;
+  border: 1px solid #1c3480 !important;
   color: #f3c667 !important;
 }
-.brave-btn:hover { background: #1b2f6b !important; }
+.brave-btn:hover { background: #26439c !important; border-color: #26439c !important; }
 .brave-popup { background: #081331; border: 1px solid rgba(243,198,103,.45); }
 .brave-popup .site-popup-img { color: #fff; text-decoration: none; }
 .brave-popup-text {
@@ -1630,3 +1630,23 @@ footer {
 }
 .brave-popup .site-popup-cta { background: #f3c667; color: #0a1628; }
 .brave-popup .site-popup-img:hover .site-popup-cta { background: #ffd982; }
+
+/* ===== 首頁按鈕排列：上排三個、下排四個；手機一排兩個 ===== */
+.hero-actions {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 14px;
+}
+.hero-actions > * { grid-column: span 3; padding: 0 6px; white-space: nowrap; }
+.hero-actions > :nth-child(-n+3) { grid-column: span 4; }
+@media (max-width: 980px) {
+  .hero-actions { max-width: 680px; margin-left: auto; margin-right: auto; }
+}
+@media (max-width: 680px) {
+  .hero-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .hero-actions > :nth-child(n) { grid-column: span 1; }
+  .hero-actions > .brave-btn { grid-column: 1 / -1; }
+}
+@media (max-width: 360px) {
+  .hero-actions > * { font-size: 14px; letter-spacing: 0; padding: 0 2px; }
+}
