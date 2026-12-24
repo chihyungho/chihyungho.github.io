@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>新竹尚勇｜何志勇</title>
+<meta name="description" content="何志勇參選新竹市長精選回顧。新竹是我們的家，我們都是這座偉大城市的一分子。">
+<link rel="canonical" href="https://chihyungho.github.io/brave-planet/">
+<meta property="og:title" content="新竹尚勇｜何志勇參選新竹市長精選回顧">
+<meta property="og:description" content="新竹是我們的家，我們都是這座偉大城市的一分子">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://chihyungho.github.io/brave-planet/">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://chihyungho.github.io/brave-planet/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="新竹尚勇：用照片拼成的「勇」字，立在新竹地圖上">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#060c1f">
+<link rel="icon" type="image/jpeg" href="../images/CYH.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="planet.css?v=33">
+</head>
+<body data-mode="seed">
+<canvas id="scene" aria-label="新竹尚勇：照片組成的「勇」字與新竹地圖，可用下方按鈕切換檢視"></canvas>
+<div id="labels"></div>
+
+<header id="top">
+  <div id="brand"><a href="../" class="back">回首頁</a><b>何志勇參選新竹市長精選回顧</b></div>
+  <div id="filters" role="group" aria-label="篩選照片">
+    <button type="button" data-k="" class="on">全部</button>
+    <button type="button" data-k="walk">掃街拜票</button>
+    <button type="button" data-k="salon">城市沙龍</button>
+    <button type="button" data-k="meet">地方活動</button>
+    <button type="button" data-k="moment">競選活動</button>
+  </div>
+</header>
+
+<div id="title">
+  <h1>新竹尚勇</h1>
+  <b>何志勇參選新竹市長精選回顧</b>
+  <p>新竹是我們的家，<wbr>我們都是這座偉大城市的一分子</p>
+</div>
+
+<div id="facing" aria-live="off"><b></b><span></span></div>
+
+<div id="area"><button type="button">← 全部區域</button><b id="areaName"></b></div>
+<button type="button" id="whole">回到全景</button>
+
+<section id="tl" aria-label="參選回顧時間軸">
+  <div id="tlScroll"><div id="tlRail"></div></div>
+  <div id="tlBelow">
+    <div id="tlEnd"><p>選舉落幕，初衷不變。</p><b>大家好，我是何志勇。一路走來，始終如一。</b><span>點月份，看那個月走過的每一場</span></div>
+    <div id="tlList"><header><h2 id="tlHead"></h2><button type="button" id="tlClose">收起</button></header><div id="tlItems"></div></div>
+  </div>
+</section>
+
+<p id="hint"></p>
+
+<nav id="modes" aria-label="切換檢視">
+  <button type="button" data-m="yong">何志勇</button>
+  <button type="button" data-m="map">走遍新竹</button>
+  <button type="button" data-m="story">參選回顧</button>
+</nav>
+
+<div id="box" role="dialog" aria-modal="true" aria-labelledby="boxHead" hidden>
+  <img id="boxImg" alt="">
+  <div id="boxCap" aria-live="polite"><div class="bx-date"></div><h2 id="boxHead"></h2><p></p><p class="sub"></p><button type="button" id="boxMap">在地圖上看</button></div>
+  <button type="button" id="boxPrev" aria-label="上一張">‹</button>
+  <button type="button" id="boxNext" aria-label="下一張">›</button>
+  <button type="button" id="boxClose" aria-label="關閉">×</button>
+</div>
+
+<div id="loading"><p>正在準備何志勇參選新竹市長精選回顧…</p></div>
+<div id="fallback" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../policy-island/assets/geo.js?v=3"></script>
+<script src="photos.js?v=18"></script>
+<script src="planet.js?v=66"></script>
+</body>
+</html>

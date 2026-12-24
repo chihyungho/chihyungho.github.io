@@ -1604,3 +1604,29 @@ footer {
   color: #fff !important;
 }
 .island-btn:hover { background: #d97a1c !important; border-color: #d97a1c !important; }
+
+/* ===== 新竹尚勇按鈕與進站彈窗（深藍配金） ===== */
+.brave-btn {
+  background: #101f4d !important;
+  border: 1px solid #f3c667 !important;
+  color: #f3c667 !important;
+}
+.brave-btn:hover { background: #1b2f6b !important; }
+.brave-popup { background: #081331; border: 1px solid rgba(243,198,103,.45); }
+.brave-popup .site-popup-img { color: #fff; text-decoration: none; }
+.brave-popup-text {
+  display: block;
+  padding: 2px 16px 20px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.6;
+}
+.brave-popup-text b {
+  display: block;
+  font-size: 34px;
+  line-height: 1.35;
+  letter-spacing: .06em;
+  color: #f3c667;
+}
+.brave-popup .site-popup-cta { background: #f3c667; color: #0a1628; }
+.brave-popup .site-popup-img:hover .site-popup-cta { background: #ffd982; }
