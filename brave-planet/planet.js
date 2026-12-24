@@ -288,13 +288,13 @@
     hold('map'); T = 0; dur = calm ? .01 : 1.5; rate = 2; if (foc && foc.v.length) focus(foc); else frame('map');
   }
   function go(m, secs) {
-    if (m === mode) { if (m === 'story') showMonth(null); else { frame(m); say(); } return; }
+    if (m === mode) { if (m === 'story') { showMonth(null); panOn(); } else { frame(m); say(); } return; }
     hold(m);
     if (m === 'yong') { spin.set(0, 0, 0, 1); spX = spY = 0; }
     mode = m; T = 0; dur = calm ? .01 : (secs || 2.4); rate = 1.5; document.body.dataset.mode = m;
     document.querySelectorAll('#modes button').forEach(function (b) { var on = b.dataset.m === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     $('#title').classList.remove('on'); hot = -1; frame(m); say(); deal();
-    if (m === 'story') tlSize();
+    if (m === 'story') { $('#tlScroll').scrollLeft = 0; tlSize(); panOn(); }
   }
   // ---------- 參選回顧：一條線，上面是重點，下面是月份 ----------
   var el = function (t, c, x) { var d = document.createElement(t); if (c) d.className = c; if (x) d.textContent = x; if (t === 'button') d.type = 'button'; return d; };
@@ -451,8 +451,17 @@
   }
   // 「勇」拼好之後，5 秒沒有人點畫面，就自動走到「走遍新竹」；再停 5 秒，自動走到「參選回顧」。
   // 正在翻轉、拉近或看照片時不切換；自己點進「走遍新竹」、或在地圖上動過手的人，就留在地圖慢慢看
-  var idle = 0, auto = false, held = {}; ['pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { addEventListener(n, function (e) { idle = 0; auto = false; if (n === 'pointerdown') held[e.pointerId] = 1; }, { capture: true, passive: true }); });
+  var idle = 0, auto = false, held = {}; ['pointerdown', 'click', 'keydown', 'wheel'].forEach(function (n) { addEventListener(n, function (e) { idle = 0; auto = false; pan = -1; if (n === 'pointerdown') held[e.pointerId] = 1; }, { capture: true, passive: true }); });
   ['pointerup', 'pointercancel'].forEach(function (n) { addEventListener(n, function (e) { idle = 0; delete held[e.pointerId]; }, true); }); addEventListener('blur', function () { held = {}; });
+  // 「參選回顧」：時間軸比畫面長時（手機），停一下，再自己慢慢往後拉到最後；一碰畫面就停，讓人自己滑
+  var pan = -1, panX = 0;
+  function panOn() { var u = $('#tlScroll'); if (u.scrollLeft >= u.scrollWidth - u.clientWidth - 8) u.scrollLeft = 0; panX = u.scrollLeft; pan = calm ? -1 : 0; }
+  function panGo(raw) {
+    if (pan < 0 || mode !== 'story' || T < 1) return; if (box || cur) { pan = -1; return; }
+    raw = Math.min(raw, .05); pan += raw; if (pan < 2) return;
+    var u = $('#tlScroll'), end = u.scrollWidth - u.clientWidth; if (end < 8) return;
+    panX = Math.min(end, panX + 46 * raw * Math.min(1, (pan - 2) / 1.5) * Math.min(1, (end - panX) / 70 + .1)); u.scrollLeft = panX; if (panX >= end - .5) pan = -1;
+  }
   function autoGo(raw) {
     var to = mode === 'yong' ? 'map' : mode === 'map' && auto ? 'story' : ''; if (!to || T < 1 || box || Object.keys(held).length) { idle = 0; return; }
     idle += Math.min(raw, .5); if (idle >= 5) { idle = 0; auto = to === 'map'; go(to); }
@@ -460,7 +469,7 @@
   function tick(now) {
     requestAnimationFrame(tick); var raw = (now - prev) / 1000; prev = now; fr++;
     if (raw > .034 && raw < .3) { if (++slow > 90 && dpr > 1) { dpr = Math.max(1, dpr - .4); R.setPixelRatio(dpr); R.setSize(innerWidth, innerHeight, false); slow = 0; } } else if (slow) slow -= .5;
-    autoGo(raw); sim(Math.min(raw, .05)); R.render(scene, cam);
+    autoGo(raw); panGo(raw); sim(Math.min(raw, .05)); R.render(scene, cam);
   }
   function sim(dt) {
     t0 += dt; var hd = mode === 'map' ? (foc ? homeD : mapView().dist) : homeD; document.body.classList.toggle('close', (mode === 'yong' || mode === 'map') && hd > 0 && goal.dist < hd * .94);
