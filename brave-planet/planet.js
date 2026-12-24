@@ -6,7 +6,7 @@
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var fmt = function (e) { if (e.when) return e.when; var d = e.date; if (!d) return ''; var a = d.split('-'); return a[0] + ' 年 ' + (+a[1]) + ' 月 ' + (+a[2]) + ' 日'; };
   EV.forEach(function (e, i) { e.i = i; e.ph = []; });
-  PH.forEach(function (p, i) { p.i = i; p.src = 'photos/' + p.f + '.jpg'; EV[p.e].ph.push(i); });
+  PH.forEach(function (p, i) { p.i = i; p.src = 'photos/' + p.f + '.jpg?v=2'; EV[p.e].ph.push(i); });
 
   function fallback() {
     var f = $('#fallback'); f.hidden = false; $('#loading').className = 'off';
@@ -36,7 +36,7 @@
   var mgr = new THREE.LoadingManager(), TL = new THREE.TextureLoader(mgr), A = '../policy-island/assets/';
   var tex = function (u) { var t = TL.load(u); t.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy()); return t; };
   var tAtlas = new THREE.Texture(), atlasOk = false, wantGo = false; tAtlas.anisotropy = Math.min(8, R.capabilities.getMaxAnisotropy());
-  function loadAtlas(n) { new THREE.ImageLoader().load((mobile || R.capabilities.maxTextureSize < 8192 ? 'atlas-s' : 'atlas') + '.webp?v=7' + (n ? '&r=' + n : ''), function (im) { tAtlas.image = im; tAtlas.needsUpdate = true; atlasOk = true; if (wantGo) start(); }, null, function () { if (n < 3) setTimeout(function () { loadAtlas(n + 1); }, 800); else { atlasOk = true; if (wantGo) start(); } }); }
+  function loadAtlas(n) { new THREE.ImageLoader().load((mobile || R.capabilities.maxTextureSize < 8192 ? 'atlas-s' : 'atlas') + '.webp?v=8' + (n ? '&r=' + n : ''), function (im) { tAtlas.image = im; tAtlas.needsUpdate = true; atlasOk = true; if (wantGo) start(); }, null, function () { if (n < 3) setTimeout(function () { loadAtlas(n + 1); }, 800); else { atlasOk = true; if (wantGo) start(); } }); }
   var tG = tex(A + 'ground.jpg?v=3'), tL = tex(A + 'glow.jpg?v=3'), tM = tex(A + 'mask.png?v=3'), tS = tex(A + 'shore.png?v=3');
 
   // ---------- 夜空 ----------
@@ -299,7 +299,7 @@
   // ---------- 參選回顧：一條線，上面是重點，下面是月份 ----------
   var el = function (t, c, x) { var d = document.createElement(t); if (c) d.className = c; if (x) d.textContent = x; if (t === 'button') d.type = 'button'; return d; };
   var tl = $('#tl'), rail = $('#tlRail'), list = $('#tlList'), MO = [], cur = null, nHl = 0;
-  var thumb = function (e) { var m = el('img'); m.src = 'photos/' + PH[e.ph[e.cv]].f + '-s.jpg'; m.alt = ''; m.onerror = function () { var k = m.k = (m.k || 0) + 1; if (k < 4) setTimeout(function () { m.src = m.src.split('?')[0] + '?r=' + k; }, 400 * k); }; return m; };
+  var thumb = function (e) { var m = el('img'); m.src = 'photos/' + PH[e.ph[e.cv]].f + '-s.jpg?v=2'; m.alt = ''; m.onerror = function () { var k = m.k = (m.k || 0) + 1; if (k < 4) setTimeout(function () { m.src = m.src.split('?')[0] + '?r=' + k; }, 400 * k); }; return m; };
   (function () {
     var by = {}; EV.forEach(function (e) { var k = e.d.slice(0, 7); (by[k] = by[k] || []).push(e); });
     var ks = Object.keys(by).sort(), y = +ks[0].slice(0, 4), m = +ks[0].slice(5), end = ks[ks.length - 1];
@@ -346,14 +346,14 @@
   // 走進一個區域：照片依地點分組排開，每組下面寫地名（沒有地點的寫活動名稱）
   function focus(c) {
     if (!c.v.length) sieve('');
-    var gap = tile * .3, lab = tile * .52, sx = tile * 1.09, sy = tile * .84, best = null, fw = asp * (1 - 60 / innerWidth), fh = 1 - (innerWidth < 761 ? 268 : 230) / innerHeight, most = Math.max.apply(0, c.pl.map(function (q) { return q.v.length; }));
+    var ph = innerWidth < 761, gap = tile * .3, lab = tile * .52, sx = tile * 1.09, sy = tile * .84, best = null, fw = asp * (1 - 60 / innerWidth), fh = 1 - (innerWidth < 761 ? 268 : 230) / innerHeight, most = Math.max.apply(0, c.pl.map(function (q) { return q.v.length; }));
     for (var gw = 1; gw <= Math.min(6, most); gw++) for (var mw = 1; mw < 16; mw++) {
       var rows = [], cur = null;
-      c.pl.forEach(function (q) { var n = q.v.length; if (!n) return; var co = Math.min(n, Math.max(gw, Math.ceil(Math.sqrt(n)))), w = co * sx, h = Math.ceil(n / co) * sy; if (!cur || cur.w + gap + w > mw * sx + .01) rows.push(cur = { w: 0, h: 0, it: [] }); cur.it.push({ q: q, co: co, x: cur.w ? cur.w + gap : 0, w: w }); cur.w += (cur.w ? gap : 0) + w; cur.h = Math.max(cur.h, h); });
-      var tw = Math.max.apply(0, rows.map(function (r) { return r.w; })), th = rows.reduce(function (a, r) { return a + r.h + lab; }, 0), sc0 = Math.min(fw / tw, fh / th); if (!best || sc0 > best.s) best = { s: sc0, rows: rows, w: tw, h: th };
+      c.pl.forEach(function (q) { var n = q.v.length; if (!n) return; var co = Math.min(n, Math.max(gw, Math.ceil(Math.sqrt(n)))), w = Math.max(co, ph ? 1.45 : 1) * sx, h = Math.ceil(n / co) * sy; if (!cur || cur.w + gap + w > mw * sx + .01) rows.push(cur = { w: 0, h: 0, l: lab, it: [] }); if (ph && co < (innerWidth < 380 ? 3 : 2) && q.n.length > 6) cur.l = lab * 1.7; cur.it.push({ q: q, co: co, x: cur.w ? cur.w + gap : 0, w: w }); cur.w += (cur.w ? gap : 0) + w; cur.h = Math.max(cur.h, h); });
+      var tw = Math.max.apply(0, rows.map(function (r) { return r.w; })), th = rows.reduce(function (a, r) { return a + r.h + r.l; }, 0), sc0 = Math.min(fw / tw, fh / th); if (!best || sc0 > best.s) best = { s: sc0, rows: rows, w: tw, h: th };
     }
     var y = best.h / 2;
-    best.rows.forEach(function (r) { r.it.forEach(function (it) { var n = it.q.v.length; rowsOf(it.q.v, it.co, tile, function (m, x, ro) { m.fx = it.x - r.w / 2 + it.w / 2 + x; m.fy = y - (ro + .5) * sy; }); it.q.lx = it.x - r.w / 2 + it.w / 2; it.q.ly = y - Math.ceil(n / it.co) * sy; it.q.lw = it.w; }); y -= r.h + lab; });
+    best.rows.forEach(function (r) { r.it.forEach(function (it) { var n = it.q.v.length; rowsOf(it.q.v, it.co, tile, function (m, x, ro) { m.fx = it.x - r.w / 2 + it.w / 2 + x; m.fy = y - (ro + .5) * sy; }); it.q.lx = it.x - r.w / 2 + it.w / 2; it.q.ly = y - Math.ceil(n / it.co) * sy; it.q.lw = it.w; }); y -= r.h + r.l; });
     var tn = Math.tan(cam.fov * Math.PI / 360); foc = fc = c; goal.pitch = .5; goal.yaw = near(0); rate = 2.2; goal.dist = clamp(1 / best.s / 2 / tn, 6.8, 80);
     c.fp = c.hub.clone(); c.fp.y = GY + best.h / 2 * Math.cos(.5) + 1.5; c.fp.z += best.h * .25; goal.t.copy(c.fp); goal.t.y += (innerWidth < 761 ? .008 : .012) * goal.dist; homeD = goal.dist;  // 停在這一區的正上方
     $('#areaName').textContent = c.ev[0].ar; document.body.classList.remove('away'); document.body.classList.add('area'); say(); layer();
@@ -489,7 +489,7 @@
     mesh.instanceMatrix.needsUpdate = true; lookAttr.needsUpdate = true; flyStep(dt);
     // 標籤
     CL.forEach(function (c) { var on = mode === 'map' && T > .85 && !foc && c.v.length > 0; if (on) { tmp.copy(c.p).addScaledVector(vy, -c.rows * c.t * .42 - .12).project(cam); on = Math.abs(tmp.x) < 1.05 && Math.abs(tmp.y) < 1; c.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * innerWidth).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * innerHeight).toFixed(1) + 'px) translate(-50%,0)'; } c.el.classList.toggle('show', on); });
-    CL.forEach(function (c) { var on = mode === 'map' && c === foc && fk > .8 && T > .6, px = on ? innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360) / cam.position.distanceTo(c.fp) : 0; c.pl.forEach(function (q) { var qo = on && q.v.length > 0; if (qo) { tmp.copy(c.fp).addScaledVector(vx, q.lx).addScaledVector(vy, q.ly).project(cam); q.el.style.width = Math.max(64, q.lw * px + 6).toFixed(0) + 'px'; q.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * innerWidth).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * innerHeight + 1).toFixed(1) + 'px) translate(-50%,0)'; } q.el.classList.toggle('show', qo); }); });
+    CL.forEach(function (c) { var on = mode === 'map' && c === foc && fk > .8 && T > .6, px = on ? innerHeight / 2 / Math.tan(cam.fov * Math.PI / 360) / cam.position.distanceTo(c.fp) : 0; c.pl.forEach(function (q) { var qo = on && q.v.length > 0; if (qo) { tmp.copy(c.fp).addScaledVector(vx, q.lx).addScaledVector(vy, q.ly).project(cam); q.el.style.width = Math.max(76, q.lw * px + 6).toFixed(0) + 'px'; q.el.style.transform = 'translate(' + ((tmp.x + 1) / 2 * innerWidth).toFixed(1) + 'px,' + ((1 - tmp.y) / 2 * innerHeight + 1).toFixed(1) + 'px) translate(-50%,0)'; } q.el.classList.toggle('show', qo); }); });
     var bi = mode === 'yong' && hot >= 0 ? src[hot] : -1; if (mode === 'yong' && faceE !== bi) { faceE = bi; var ev = bi < 0 ? null : EV[PH[bi].e]; $('#facing b').textContent = ev ? PH[bi].c || ev.title : filt ? SAY[filt][0] : '市民朋友豎起的大拇指，\n以及一聲聲「勇哥，加油！」\n拼成一個「勇」字'; $('#facing span').textContent = ev ? [fmt(ev), PH[bi].c ? ev.title : ev.place].filter(Boolean).join('　') : filt ? SAY[filt][1] : ''; } if (mode !== 'yong') faceE = -2;
   }
   var vy2 = new V3(), tq = new THREE.Quaternion(), vx2 = new V3();
